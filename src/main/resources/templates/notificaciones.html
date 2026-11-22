@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Notificaciones')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><form th:action="@{/notificaciones/recordatorios}" method="post"><button>Enviar recordatorios ahora</button> <small>(reservas de las próximas 24 h; también se envían automáticamente cada hora)</small></form>
+<table><tr><th>Fecha</th><th>Tipo</th><th>Cliente</th><th>Correo</th><th>Canal</th><th>Estado</th><th>Enlace del cliente</th></tr>
+<tr th:each="n : ${notificaciones}"><td th:text="${n.fecha}"></td><td th:text="${n.tipo}"></td><td th:text="${n.cliente}"></td><td th:text="${n.correo}"></td><td th:text="${n.canal}"></td><td th:text="${n.estado}"></td>
+<td><a th:href="@{/confirmar/{t}(t=${n.token})}">Abrir</a></td></tr></table></div>
+</main></body></html>

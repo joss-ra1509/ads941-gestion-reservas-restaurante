@@ -1,0 +1,12 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Administrar mesas')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3>Nueva zona</h3><form th:action="@{/admin/zonas}" method="post"><input name="nombre" placeholder="Nombre de la zona" required> <button>Agregar zona</button></form></div>
+<div class="card"><h3>Nueva mesa</h3><form th:action="@{/admin/mesas}" method="post"><input type="number" name="numero" min="1" placeholder="Número" required> <input type="number" name="capacidad" min="1" max="30" placeholder="Capacidad" required>
+<select name="idZona" required><option th:each="z : ${zonas}" th:value="${z.id}" th:text="${z.nombre}"></option></select> <button>Agregar mesa</button></form></div>
+<div class="card"><h3>Mesas</h3><table><tr><th>Mesa</th><th>Capacidad</th><th>Zona</th><th>Estado</th><th></th></tr>
+<tr th:each="m : ${mesas}"><td th:text="${m.numero}"></td><td><input type="number" name="capacidad" min="1" max="30" th:value="${m.capacidad}" th:attr="form='f'+${m.id}" style="width:70px"></td>
+<td><select name="idZona" th:attr="form='f'+${m.id}"><option th:each="z : ${zonas}" th:value="${z.id}" th:text="${z.nombre}" th:selected="${z.nombre == m.zona}"></option></select></td><td th:text="${m.estado}"></td>
+<td><form th:id="'f'+${m.id}" th:action="@{/admin/mesas/{id}(id=${m.id})}" method="post" style="display:inline"><button>Guardar</button></form></td></tr></table>
+<small>Para poner una mesa en mantenimiento use el mapa de mesas (no se permite si tiene reservas futuras).</small></div>
+</main></body></html>

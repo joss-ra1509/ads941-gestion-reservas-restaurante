@@ -1,0 +1,13 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Nueva reserva')}"></head><body><nav th:replace="~{fragments :: nav}"></nav><main>
+<div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3>1. Consultar disponibilidad</h3><form th:action="@{/reservas/nueva}" method="get">
+<input type="date" name="fecha" th:value="${f.fecha}" required> <input type="time" name="hora" th:value="${f.hora}" required>
+<input type="number" name="personas" min="1" max="20" placeholder="Personas" th:value="${f.personas}" required>
+<select name="zona"><option value="">Cualquier zona</option><option th:each="z : ${zonas}" th:value="${z.id}" th:text="${z.nombre}" th:selected="${f.zona == '' + z.id}"></option></select><button>Buscar mesas</button></form></div>
+<div class="card" th:if="${libres != null}"><h3>2. Confirmar reserva</h3>
+<p th:if="${#lists.isEmpty(libres)}">No hay mesas disponibles en ese horario. Pruebe otra hora o zona. <a th:href="@{/espera(fecha=${f.fecha},hora=${f.hora},personas=${f.personas})}">Agregar a la lista de espera</a></p>
+<form th:unless="${#lists.isEmpty(libres)}" th:action="@{/reservas/nueva}" method="post">
+<input type="hidden" name="fecha" th:value="${f.fecha}"><input type="hidden" name="hora" th:value="${f.hora}"><input type="hidden" name="personas" th:value="${f.personas}"><input type="hidden" name="zona" th:value="${f.zona}">
+<select name="idCliente" required><option value="">Cliente…</option><option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre + ' · ' + c.telefono}"></option></select>
+<select name="idMesa" required><option value="">Mesa…</option><option th:each="m : ${libres}" th:value="${m.id}" th:text="${'Mesa ' + m.numero + ' · ' + m.capacidad + ' pers. · ' + m.zona}"></option></select><br>
+<textarea name="nota" maxlength="250" placeholder="Nota especial (alergias, cumpleaños…)" style="width:100%"></textarea><button>Confirmar reserva</button></form></div></main></body></html>

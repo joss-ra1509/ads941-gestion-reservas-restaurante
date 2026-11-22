@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Reservas')}"></head><body><nav th:replace="~{fragments :: nav}"></nav><main>
+<div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><form th:action="@{/reservas}" method="get"><input type="date" name="fecha" th:value="${fecha}"><button>Ver</button></form>
+<table><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Pers.</th><th>Estado</th><th>Nota</th><th></th></tr>
+<tr th:each="r : ${reservas}"><td th:text="${r.inicio + '–' + r.fin}"></td><td th:text="${r.cliente}"></td><td th:text="${r.mesa}"></td><td th:text="${r.personas}"></td><td th:text="${r.estado}"></td><td th:text="${r.nota}"></td>
+<td th:if="${r.estado == 'Confirmada' or r.estado == 'Modificada'}"><form th:action="@{/reservas/{id}/llegada(id=${r.id})}" method="post" style="display:inline"><button>Llegó</button></form> <a th:href="@{/reservas/{id}/editar(id=${r.id})}">Modificar</a>
+<form th:action="@{/reservas/{id}/cancelar(id=${r.id})}" method="post" style="display:inline" onsubmit="return confirm('¿Cancelar la reserva?')"><button class="rojo">Cancelar</button></form></td><td th:unless="${r.estado == 'Confirmada' or r.estado == 'Modificada'}"></td></tr>
+<tr th:if="${#lists.isEmpty(reservas)}"><td colspan="7">Sin reservas en esta fecha.</td></tr></table></div></main></body></html>

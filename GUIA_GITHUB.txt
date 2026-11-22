@@ -1,0 +1,70 @@
+GUIA PARA PUBLICAR EL REPOSITORIO EN GITHUB
+Proyecto: Sistema de Gestion y Reservas de Restaurante - ADS941 Fase 3
+=====================================================================
+
+1. SITUACION ACTUAL
+El repositorio Git local ya esta listo y contiene 6 commits con todos los
+cambios de las fases 2 y 3. El arbol de trabajo esta limpio (no hay archivos
+sin confirmar). Solo falta crear el repositorio remoto en GitHub y subirlo.
+
+2. HISTORIAL DE COMMITS (de mas antiguo a mas reciente)
+8458b5a  Avance Fase 2 en Java: Spring Boot + MySQL
+a71845d  Agrega CU05, CU07, CU10-CU15
+4ad1622  Corrige errores 500 en reservas y espera, agrega perfil y cambio de clave
+6f9506b  Fase 3: interfaz responsiva, logo SVG y pantalla de login mejorada
+051a54c  Agrega scripts de arranque, datos de prueba y configuracion MySQL 8
+Ademas existe un sexto commit con la documentacion final de la Fase 3
+(README, guia de GitHub y contenido Scrum). Su hash se puede consultar con
+git log --oneline -6.
+
+3. CREAR EL REPOSITORIO EN GITHUB
+- Ingresa a https://github.com con tu cuenta.
+- Da clic en "New repository".
+- Nombre sugerido: restaurante-reservas
+- Descripcion sugerida: Sistema de Gestion y Reservas de Restaurante - ADS941
+- Deja el repositorio como Public (para que el docente pueda verlo).
+- NO marques "Add a README file", ni .gitignore, ni license (el proyecto ya los tiene).
+- Da clic en "Create repository".
+
+4. SUBIR EL PROYECTO (ejecutar dentro de la carpeta del proyecto)
+Abre PowerShell o Git Bash en:
+C:\Users\Yoselyn Aguilar\Downloads\restaurante-reservas-java_ADS\restaurante-reservas-java
+
+Copia y pega estas tres lineas, cambiando TU-USUARIO por tu nombre de usuario:
+
+git remote add origin https://github.com/TU-USUARIO/restaurante-reservas.git
+git branch -M main
+git push -u origin main
+
+Si GitHub te pide autenticacion, usa un Personal Access Token como contrasena:
+GitHub -> Settings -> Developer settings -> Personal access tokens -> Tokens (classic)
+-> Generate new token -> marca "repo" -> copia el token y pegalo cuando lo pida.
+Guarda el token en un lugar seguro; GitHub no lo mostrara de nuevo.
+
+5. VERIFICAR QUE TODO SUBIO
+git remote -v              -> debe mostrar la URL de GitHub (fetch y push)
+git log --oneline -5       -> deben aparecer los 5 commits listados arriba
+git status                 -> debe decir "working tree clean"
+
+6. FLUJO DE TRABAJO RECOMENDADO PARA EL EQUIPO
+- Cada integrante clona el repositorio: git clone https://github.com/TU-USUARIO/restaurante-reservas.git
+- Antes de trabajar: git pull origin main
+- Crea una rama por historia: git checkout -b US-04-reservas
+- Confirma cambios con mensajes claros: git commit -m "Agrega validacion de fecha en reserva"
+- Sube la rama: git push origin US-04-reservas
+- Abre un Pull Request en GitHub y espera la revision de otro integrante.
+- Despues de fusionar, elimina la rama y vuelve a main.
+
+7. ARCHIVOS QUE NO DEBEN SUBIRSE
+El archivo .gitignore ya excluye:
+- target/   (artefactos compilados)
+- .idea/    (configuracion del IDE)
+- archivos temporales del editor
+Si aparece algun archivo "target" en git status, ejecuta: git rm -r --cached target
+
+8. EVIDENCIA PARA LA PRESENTACION
+En la defensa puedes mostrar:
+- La pagina del repositorio en GitHub con el historial de commits.
+- El grafico de contribuciones de los integrantes.
+- El contenido del archivo README.md con las instrucciones de ejecucion.
+- El tablero de Trello con el backlog, los sprints y el burndown.

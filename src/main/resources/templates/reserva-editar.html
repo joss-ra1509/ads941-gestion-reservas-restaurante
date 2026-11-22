@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Modificar reserva')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3 th:text="'Modificar reserva #' + ${r.id} + ' · ' + ${r.cliente}"></h3><p th:text="'Actual: ' + ${r.fecha} + ' ' + ${r.hora} + ' · ' + ${r.personas} + ' persona(s) · mesa(s) ' + ${r.mesas}"></p>
+<form th:action="@{/reservas/{id}/editar(id=${r.id})}" method="get"><input type="date" name="fecha" th:value="${f.fecha ?: r.fecha}" required> <input type="time" name="hora" th:value="${f.hora ?: r.hora}" required>
+<input type="number" name="personas" min="1" max="20" th:value="${f.personas ?: r.personas}" required> <button>Buscar mesas</button></form></div>
+<div class="card" th:if="${libres != null}"><p th:if="${#lists.isEmpty(libres)}">No hay mesas disponibles en ese horario.</p>
+<form th:unless="${#lists.isEmpty(libres)}" th:action="@{/reservas/{id}/editar(id=${r.id})}" method="post"><input type="hidden" name="fecha" th:value="${f.fecha}"><input type="hidden" name="hora" th:value="${f.hora}"><input type="hidden" name="personas" th:value="${f.personas}">
+<select name="idMesa" required><option value="">Mesa…</option><option th:each="m : ${libres}" th:value="${m.id}" th:text="${'Mesa ' + m.numero + ' · ' + m.capacidad + ' pers. · ' + m.zona}"></option></select> <button>Guardar cambios</button></form></div>
+</main></body></html>

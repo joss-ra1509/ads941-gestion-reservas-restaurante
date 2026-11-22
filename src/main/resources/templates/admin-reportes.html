@@ -1,0 +1,11 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Reportes')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><form th:action="@{/admin/reportes}" method="get">Desde <input type="date" name="desde" th:value="${desde}"> hasta <input type="date" name="hasta" th:value="${hasta}"> <button>Generar</button>
+<a th:href="@{/admin/reportes.csv(desde=${desde},hasta=${hasta})}">Exportar CSV (Excel)</a></form></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><h3>Reservas por estado</h3><table><tr><th>Estado</th><th>Total</th></tr><tr th:each="x : ${r.porEstado}"><td th:text="${x.estado}"></td><td th:text="${x.total}"></td></tr></table></div>
+<div class="card"><h3>Horas pico</h3><table><tr><th>Hora</th><th>Reservas</th></tr><tr th:each="x : ${r.porHora}"><td th:text="${x.hora}"></td><td th:text="${x.total}"></td></tr></table></div>
+<div class="card"><h3>Clientes frecuentes</h3><table><tr><th>Cliente</th><th>Visitas</th></tr><tr th:each="x : ${r.frecuentes}"><td th:text="${x.cliente}"></td><td th:text="${x.visitas}"></td></tr></table></div></div>
+<div class="card"><h3>Ocupación por día</h3><table><tr><th>Día</th><th>Reservas</th><th>Comensales</th></tr><tr th:each="x : ${r.porDia}"><td th:text="${x.dia}"></td><td th:text="${x.total}"></td><td th:text="${x.personas}"></td></tr></table></div>
+</main></body></html>

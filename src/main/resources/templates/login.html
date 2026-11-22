@@ -1,0 +1,12 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Iniciar sesión')}"></head><body class="auth">
+<main><div class="card login">
+  <img class="logo" th:src="@{/img/logo.svg}" alt="Restaurante">
+  <h2>Restaurante</h2>
+  <p class="sub">Sistema de Gestión y Reservas</p>
+  <div class="error" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+  <form th:action="@{/login}" method="post">
+    <label>Correo<input type="email" name="username" required autofocus></label>
+    <label>Contraseña<input type="password" name="password" required></label>
+    <button type="submit">Entrar</button>
+  </form>
+</div></main></body></html>

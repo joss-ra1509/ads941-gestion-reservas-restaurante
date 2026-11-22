@@ -1,0 +1,7 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Confirmar asistencia')}"></head><body>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card login" style="max-width:480px"><h2>Su reserva</h2><p th:if="${r == null}">Enlace no válido.</p>
+<div th:if="${r != null}"><p><b th:text="${r.cliente}"></b><br><span th:text="${r.fecha + ' a las ' + r.hora + ' · ' + r.personas + ' persona(s)'}"></span><br>Estado: <span th:text="${r.estado}"></span></p>
+<form th:if="${r.estado == 'Confirmada' or r.estado == 'Modificada'}" method="post" th:action="@{/confirmar/{t}(t=${token})}">
+<button name="respuesta" value="confirmo">Confirmo mi asistencia</button> <button class="rojo" name="respuesta" value="cancelo">Cancelo mi reserva</button></form></div></div>
+</main></body></html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Perfil de usuario')}"></head><body><nav th:replace="~{fragments :: nav}"></nav><main>
+<div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3>Datos de la cuenta</h3>
+<table><tr><th>Nombre</th><td th:text="${u.nombre}"></td></tr>
+<tr><th>Correo</th><td th:text="${u.correo}"></td></tr>
+<tr><th>Teléfono</th><td th:text="${u.telefono}"></td></tr>
+<tr><th>Rol</th><td th:text="${u.rol}"></td></tr>
+<tr><th>Estado</th><td th:text="${u.estado}"></td></tr></table></div>
+<div class="card"><h3>Cambiar contraseña</h3>
+<form th:action="@{/perfil/clave}" method="post">
+<label>Contraseña actual<br><input type="password" name="actual" required style="width:280px"></label>
+<label>Nueva contraseña<br><input type="password" name="nueva" required style="width:280px"></label>
+<label>Confirmar nueva contraseña<br><input type="password" name="repetir" required style="width:280px"></label>
+<button>Guardar contraseña</button></form>
+<p><small>Mínimo 8 caracteres, con letras y números.</small></p></div>
+</main></body></html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Mapa de mesas')}"></head><body><nav th:replace="~{fragments :: nav}"></nav><main>
+<div class="card"><h3>Mapa de mesas</h3><p>Verde: disponible · Rojo: ocupada · Gris: mantenimiento</p><div class="grid">
+<div th:each="m : ${mesas}" th:class="'mesa ' + ${m.estado}"><b th:text="'Mesa ' + ${m.numero}"></b><br><span th:text="${m.capacidad + ' pers. · ' + m.zona}"></span><br><span th:text="${m.estado}"></span>
+<form th:action="@{/mesas/estado}" method="post"><input type="hidden" name="idMesa" th:value="${m.id}"><select name="estado" onchange="this.form.submit()">
+<option th:selected="${m.estado == 'Disponible'}">Disponible</option><option th:selected="${m.estado == 'Ocupada'}">Ocupada</option>
+<option sec:authorize="hasRole('ADMINISTRADOR')" th:selected="${m.estado == 'Mantenimiento'}">Mantenimiento</option></select></form></div></div></div></main></body></html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Panel')}"></head><body><nav th:replace="~{fragments :: nav}"></nav><main>
+<div th:replace="~{fragments :: msgs}"></div>
+<div class="grid"><div class="card"><div class="big" th:text="${#lists.size(reservas)}">0</div>Reservas de hoy</div><div class="card"><div class="big" th:text="${ocupacion} + '%'">0%</div>Mesas ocupadas ahora</div></div>
+<div class="card"><h3>Reservas de hoy</h3><table><tr><th>Hora</th><th>Cliente</th><th>Mesa</th><th>Personas</th><th>Estado</th><th>Nota</th></tr>
+<tr th:each="r : ${reservas}"><td th:text="${r.inicio}"></td><td th:text="${r.cliente}"></td><td th:text="${r.mesa}"></td><td th:text="${r.personas}"></td><td th:text="${r.estado}"></td><td th:text="${r.nota}"></td></tr>
+<tr th:if="${#lists.isEmpty(reservas)}"><td colspan="6">Sin reservas para hoy.</td></tr></table></div></main></body></html>

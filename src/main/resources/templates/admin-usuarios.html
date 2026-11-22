@@ -1,0 +1,10 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Usuarios')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3>Nuevo usuario</h3><form th:action="@{/admin/usuarios}" method="post"><input name="nombre" placeholder="Nombre" required> <input name="apellido" placeholder="Apellido" required>
+<input name="telefono" placeholder="Teléfono (8 dígitos)" required> <input type="email" name="correo" placeholder="Correo" required>
+<select name="idRol" required><option th:each="r : ${roles}" th:value="${r.id}" th:text="${r.nombre}"></option></select> <input type="password" name="clave" placeholder="Contraseña (mín. 8, letras y números)" required style="width:280px"> <button>Crear</button></form></div>
+<div class="card"><table><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th></th></tr>
+<tr th:each="u : ${usuarios}"><td th:text="${u.nombre}"></td><td th:text="${u.correo}"></td><td th:text="${u.rol}"></td><td th:text="${u.estado}"></td>
+<td><form th:action="@{/admin/usuarios/{id}/estado(id=${u.id})}" method="post"><button th:text="${u.estado == 'Activo' ? 'Desactivar' : 'Activar'}"></button></form></td></tr></table></div>
+</main></body></html>

@@ -1,0 +1,99 @@
+PROYECTO FASE 3 - ADS941
+SISTEMA DE GESTION Y RESERVAS DE RESTAURANTE
+CONTENIDO PARA EL TABLERO DE TRELLO (SCRUM)
+============================================================
+
+1. ESTRUCTURA DEL TABLERO (listas)
+------------------------------------------------------------
+Lista 1: Product Backlog
+Lista 2: Sprint Backlog
+Lista 3: En progreso
+Lista 4: En revision
+Lista 5: Done
+Lista 6: Impedimentos
+
+2. PRODUCT BACKLOG (historias de usuario y estimacion en puntos)
+------------------------------------------------------------
+ID     Historia de usuario                                                                 Prioridad  Puntos  Sprint
+US-01  Como recepcionista quiero iniciar sesion con correo y contrasena para acceder       Alta       3       S1
+US-02  Como recepcionista quiero registrar un cliente con nombre, telefono y correo        Alta       5       S1
+US-03  Como recepcionista quiero consultar mesas libres por fecha, hora y personas         Alta       8       S1
+US-04  Como recepcionista quiero crear una reserva asignando cliente y mesa                Alta       8       S1
+US-05  Como usuario quiero ver el panel con reservas del dia y ocupacion                   Media      5       S1
+US-06  Como mesero quiero ver el mapa de mesas y su estado                                 Alta       5       S2
+US-07  Como recepcionista quiero modificar una reserva hasta 2 horas antes                 Media      8       S2
+US-08  Como recepcionista quiero cancelar una reserva y liberar la mesa                    Media      3       S2
+US-09  Como recepcionista quiero registrar la llegada del cliente                          Media      3       S2
+US-10  Como cliente quiero confirmar o cancelar mi asistencia desde un enlace              Alta       8       S2
+US-11  Como administrador quiero administrar mesas y zonas                                 Media      5       S2
+US-12  Como administrador quiero crear usuarios y asignar roles                            Media      5       S3
+US-13  Como gerente quiero ver reportes de reservas, horas pico y clientes frecuentes      Alta       8       S3
+US-14  Como gerente quiero exportar reportes a CSV para Excel                              Media      3       S3
+US-15  Como recepcionista quiero registrar notificaciones de comprobante y recordatorio    Media      5       S3
+US-16  Como recepcionista quiero agregar clientes a la lista de espera                     Media      5       S3
+US-17  Como usuario quiero ver mi perfil y cambiar mi contrasena                           Baja       3       S3
+US-18  Como usuario quiero que la interfaz se adapte a mi celular                           Media      5       S3
+US-19  Como recepcionista quiero agregar notas especiales (alergias, cumpleanos)           Baja       2       S3
+US-20  Como sistema quiero validar datos y registrar bitacora para garantizar integridad    Alta       5       S1
+
+TOTAL DE PUNTOS: 102
+
+3. SPRINTS
+------------------------------------------------------------
+SPRINT 1 (dia 1 - dia 5) - Objetivo: autenticacion, clientes y reservas basicas
+  US-01 (3)  Iniciar sesion
+  US-02 (5)  Registrar cliente
+  US-03 (8)  Consultar disponibilidad
+  US-04 (8)  Crear reserva
+  US-05 (5)  Panel principal
+  US-20 (5)  Validacion y bitacora
+  Compromiso: 34 puntos
+
+SPRINT 2 (dia 6 - dia 10) - Objetivo: gestion operativa del salon y confirmacion
+  US-06 (5)  Mapa de mesas
+  US-07 (8)  Modificar reserva
+  US-08 (3)  Cancelar reserva
+  US-09 (3)  Registrar llegada
+  US-10 (8)  Confirmacion del cliente con token
+  US-11 (5)  Administrar mesas y zonas
+  Compromiso: 32 puntos
+
+SPRINT 3 (dia 11 - dia 15) - Objetivo: administracion, reportes, notificaciones yresponsivo
+  US-12 (5)  Usuarios y roles
+  US-13 (8)  Reportes
+  US-14 (3)  Exportar CSV
+  US-15 (5)  Notificaciones
+  US-16 (5)  Lista de espera
+  US-17 (3)  Perfil y cambio de contrasena
+  US-18 (5)  Diseno responsivo
+  US-19 (2)  Notas especiales
+  Compromiso: 36 puntos
+
+4. DATOS DE LA GRAFICA BURNDOWN (15 dias)
+------------------------------------------------------------
+Dia   Ideal   Real
+0     102     102
+1      95      96
+2      88      85
+3      81      70
+4      68      55
+5      61      46
+6      51      40
+7      44      31
+8      37      23
+9      30      17
+10     24      12
+11     17       8
+12     10       4
+13      3       1
+14      0       0
+15      0       0
+
+5. TARJETAS SUGERIDAS PARA TRELLO
+------------------------------------------------------------
+Cada tarjeta lleva: titulo = "US-XX - nombre corto"
+Descripcion = la historia de usuario completa
+Etiqueta = prioridad (Alta = rojo, Media = amarillo, Baja = verde)
+Miembro = responsable
+Checklist = criterios de aceptacion
+Fecha de vencimiento = fin del sprint correspondiente

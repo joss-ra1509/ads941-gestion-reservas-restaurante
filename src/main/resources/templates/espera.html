@@ -1,0 +1,14 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"><head th:replace="~{fragments :: head('Lista de espera')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main><div th:replace="~{fragments :: msgs}"></div>
+<div class="card"><h3>Agregar a la lista de espera</h3><form th:action="@{/espera}" method="post">
+<select name="idCliente" required><option value="">Cliente…</option><option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre + ' · ' + c.telefono}"></option></select>
+<input type="date" name="fecha" th:value="${f.fecha}" required> <input type="time" name="hora" th:value="${f.hora}" required>
+<input type="number" name="personas" min="1" max="20" placeholder="Personas" th:value="${f.personas}" required> <button>Agregar</button></form></div>
+<div class="card"><h3>Clientes en espera</h3><table><tr><th>Cliente</th><th>Teléfono</th><th>Fecha</th><th>Hora</th><th>Pers.</th><th>Mesa</th><th></th></tr>
+<tr th:each="w : ${espera}"><td th:text="${w.cliente}"></td><td th:text="${w.telefono}"></td><td th:text="${w.fecha}"></td><td th:text="${w.hora}"></td><td th:text="${w.personas}"></td>
+<td><b th:if="${w.disponible}" style="color:#2e7d32">¡Hay mesa disponible!</b><span th:unless="${w.disponible}">Sin cupo</span></td>
+<td><a th:if="${w.disponible}" th:href="@{/reservas/nueva(fecha=${w.fecha},hora=${w.hora},personas=${w.personas})}">Reservar</a>
+<form th:action="@{/espera/{id}/cerrar(id=${w.id})}" method="post" style="display:inline"><button class="rojo">Quitar</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(espera)}"><td colspan="7">Nadie en espera.</td></tr></table></div>
+</main></body></html>
