@@ -4,10 +4,10 @@ Proyecto: Sistema de Gestion y Reservas de Restaurante - ADS941 Fase 3
 
 1. SITUACION ACTUAL
 El repositorio Git local contiene 6 commits con todos los cambios de las
-fases 2 y 3. El repositorio remoto ya esta publicado en GitHub y tiene 9
-commits y 38 archivos en main; el ultimo es 899fc6e (correccion UTF-8 y
-limpieza de duplicados). Las instrucciones siguientes sirven para volver a
-sincronizar el historial local si se necesita.
+fases 2 y 3. El repositorio remoto ya esta publicado en GitHub y tiene 38
+archivos en main, con el commit inicial de publicacion y correcciones
+posteriores de codificacion UTF-8 y limpieza de duplicados. Las instrucciones
+siguientes sirven para volver a sincronizar el historial local si se necesita.
 
 2. HISTORIAL DE COMMITS (de mas antiguo a mas reciente)
 8458b5a  Avance Fase 2 en Java: Spring Boot + MySQL

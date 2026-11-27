@@ -5,9 +5,9 @@ RUBRICA: GitHub 10% | Diseno amigable y responsivo 10% | App terminada sin error
 
 
 1. GITHUB (10%)
-QUE MOSTRAR: abrir https://github.com/joss-ra1509/ads941-gestion-reservas-restaurante, pestana Code. Ver las carpetas src/main, los archivos SQL, los scripts, el README y el historial de 9 commits (ultimo 899fc6e).
+QUE MOSTRAR: abrir https://github.com/joss-ra1509/ads941-gestion-reservas-restaurante, pestana Code. Ver las carpetas src/main, los archivos SQL, los scripts, el README y el historial de commits.
 QUE DECIR:
-"El proyecto esta publicado en GitHub en la cuenta joss-ra1509. El repositorio es publico, la rama principal es main y contiene 38 archivos con la estructura completa: codigo fuente, plantillas, CSS, archivos SQL, scripts de arranque y documentacion. El commit inicial de publicacion es 9b9a6c4 y el commit actual es 899fc6e, que incluye la correccion de codificacion UTF-8 en los nombres con acentos. El archivo .gitignore excluye la carpeta target y los archivos temporales. El historial local de seis commits se conserva en la carpeta de trabajo del proyecto."
+"El proyecto esta publicado en GitHub en la cuenta joss-ra1509. El repositorio es publico, la rama principal es main y contiene 38 archivos con la estructura completa: codigo fuente, plantillas, CSS, archivos SQL, scripts de arranque y documentacion. El commit inicial de publicacion es 9b9a6c4; despues se aplicaron correcciones de codificacion UTF-8 en los nombres con acentos y limpieza de duplicados. El archivo .gitignore excluye la carpeta target y los archivos temporales. El historial local de seis commits se conserva en la carpeta de trabajo del proyecto."
 SI PREGUNTAN POR LOS COMMITS:
 "La publicacion empezo por carga web y despues se aplicaron correcciones desde la interfaz de GitHub: UTF-8 en DataSeeder y pom.xml, y limpieza de duplicados. El historial local de seis commits existe y se puede sincronizar configurando el remote origin."
 
