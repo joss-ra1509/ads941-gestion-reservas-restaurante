@@ -3,53 +3,74 @@ Basado en la rubrica de evaluacion
 
 RUBRICA: GitHub 10% | Diseno amigable y responsivo 10% | App terminada sin errores 30% | MVC y logica 10% | Captura y validacion 15% | Scrum con Trello 25%
 
+EQUIPO: Yoselyn Aguilar y Rubel Andrade
 
-1. GITHUB (10%)
-QUE MOSTRAR: abrir https://github.com/joss-ra1509/ads941-gestion-reservas-restaurante, pestana Code. Ver las carpetas src/main, los archivos SQL, los scripts, el README y el historial de commits.
+DISTRIBUCION PROPORCIONAL DEL VIDEO (DURACION IDEAL: 8 MIN 30 SEG)
+0:00 - 0:25 | Intro (Yosie)
+0:25 - 1:13 | GitHub - 10% (Rubel)
+1:13 - 2:01 | Diseno amigable y responsivo - 10% (Yosie)
+2:01 - 2:49 | MVC y logica - 10% (Yosie)
+2:49 - 6:23 | App terminada (30%) + Captura y validacion (15%) (Rubel y Yosie)
+6:23 - 8:22 | Scrum con Trello - 25% (Rubel)
+8:22 - 8:30 | Cierre final (Yosie)
+
+
+0:00 - 0:25 | INTRO (YOSIE)
+EN PANTALLA: Portada limpia o pantalla de Login de la app en escritorio.
 QUE DECIR:
-"El proyecto esta publicado en GitHub en la cuenta joss-ra1509. El repositorio es publico, la rama principal es main y contiene 38 archivos con la estructura completa: codigo fuente, plantillas, CSS, archivos SQL, scripts de arranque y documentacion. El commit inicial de publicacion es 9b9a6c4; despues se aplicaron correcciones de codificacion UTF-8 en los nombres con acentos y limpieza de duplicados. El archivo .gitignore excluye la carpeta target y los archivos temporales. El historial local de seis commits se conserva en la carpeta de trabajo del proyecto."
-SI PREGUNTAN POR LOS COMMITS:
-"La publicacion empezo por carga web y despues se aplicaron correcciones desde la interfaz de GitHub: UTF-8 en DataSeeder y pom.xml, y limpieza de duplicados. El historial local de seis commits existe y se puede sincronizar configurando el remote origin."
+"Hola, somos Yoselyn Aguilar y Rubel Andrade. Presentamos la Fase 3 de nuestro Sistema de Gestion de Reservas para Restaurantes en ADS941, una aplicacion web desarrollada en Java con Spring Boot, arquitectura MVC y persistencia en MySQL, gestionada bajo metodologia Scrum."
 
 
-2. DISENO AMIGABLE Y RESPONSIVO (10%)
-QUE MOSTRAR: pantalla de login, dashboard, una tabla en escritorio y las 8 capturas moviles de 390x844. Abrir style.css y senalar las dos media queries.
+0:25 - 1:13 | BLOQUE 1: GITHUB - 10% (RUBEL)
+EN PANTALLA: Pestana Code de https://github.com/joss-ra1509/ads941-gestion-reservas-restaurante. Clic rapido en src/main, la carpeta de scripts SQL, .gitignore y README.md.
 QUE DECIR:
-"Se adopto una paleta sobria con azul institucional, superficies blancas y fondo gris claro. Se agrego un logotipo SVG que se ve nitido en cualquier resolucion. Se ajustaron dos consultas de medios: hasta 900 pixeles se reducen margenes y el formulario de sesion ocupa todo el ancho; hasta 640 pixeles se centra la marca, se reducen tipografias, las tablas tienen desplazamiento horizontal y los campos y botones ocupan el ancho disponible. Probe la aplicacion en 1366x900 y en 390x844 sin desbordamiento horizontal."
+"Nuestro codigo esta publicado en la rama main del repositorio con los 38 archivos organizados por capas. Incluimos los scripts de base de datos, el .gitignore excluyendo la carpeta target para mantener limpio el proyecto, y el README con las instrucciones de despliegue. El repositorio conserva los commits de publicacion y las correcciones de codificacion UTF-8, quedando una version final limpia con 38 archivos."
 
 
-3. APP TERMINADA SIN ERRORES (30%)
-QUE MOSTRAR: compilacion Maven con BUILD SUCCESS, login con admin@rest.com, rutas /reservas/nueva y /espera funcionando, modulo de perfil y exportacion CSV.
+1:13 - 2:01 | BLOQUE 2: DISENO AMIGABLE Y RESPONSIVO - 10% (YOSIE)
+EN PANTALLA: Vista escritorio 1366x900 del Login y del Dashboard. Luego abrir DevTools con F12, vista movil 390x844, o mostrar las capturas responsivas guardadas.
 QUE DECIR:
-"La aplicacion compila y arranca correctamente con Maven. En la Fase 2 habia error 500 en las rutas /reservas/nueva y /espera; ambos se corrigieron en el controlador y el servicio. Se agrego el modulo de perfil con cambio de contrasena, el logotipo SVG y el diseno adaptativo. Verifique el flujo completo: inicio de sesion, registro de cliente, consulta de disponibilidad, creacion de reserva, confirmacion por token, llegada del cliente y reportes. El servicio MySQL local no iniciaba por permisos, asi que se uso una instancia temporal en el puerto 3307 y la app respondio HTTP 200."
+"A nivel visual implementamos una interfaz limpia con identidad institucional, tarjetas blancas y logotipo SVG. Para garantizar accesibilidad desde cualquier dispositivo, configuramos dos media queries: a 900 pixeles se adapta el formulario de sesion, y a 640 pixeles se centra la marca, los campos ocupan el ancho completo y las tablas habilitan scroll horizontal sin desbordamientos."
 
 
-4. MVC Y LOGICA (10%)
-QUE MOSTRAR: arbol src/main/java con WebController, RestauranteService, AdminController, AdminService, SecurityConfig y DataSeeder.
+2:01 - 2:49 | BLOQUE 3: ARQUITECTURA MVC Y LOGICA - 10% (YOSIE)
+EN PANTALLA: IDE abierto con la estructura de paquetes y las clases clave: WebController, AdminController, RestauranteService, SecurityConfig y DataSeeder.
 QUE DECIR:
-"Se separaron responsabilidades siguiendo MVC. Los controladores reciben las peticiones y renderizan las vistas Thymeleaf. Los servicios concentran las reglas de negocio y las validaciones. La capa de datos usa JDBC contra MySQL. Spring Security controla el acceso por roles: administrador, recepcionista y mesero. RestauranteService valida disponibilidad, evita solapamiento de horarios, escribe la bitacora y genera el token de confirmacion. DataSeeder deja los datos de prueba listos para la demo."
+"El sistema sigue estrictamente el patron MVC separando controladores, capa de servicios y acceso a datos mediante JDBC y MySQL, con vistas en Thymeleaf. En SecurityConfig gestionamos el control de acceso por roles -administrador, recepcionista y mesero- con contrasenas encriptadas, mientras DataSeeder inicializa los datos base. El nucleo de negocio reside en RestauranteService, donde validamos disponibilidad de mesas, bloqueamos solapamientos de horarios, generamos el token unico de confirmacion y registramos cada movimiento en la bitacora."
 
 
-5. CAPTURA Y VALIDACION (15%)
-QUE MOSTRAR: formularios, mensajes de error, vista confirmar.html con el token, bitacora y reporte exportado a CSV.
+2:49 - 6:23 | BLOQUE 4: APP TERMINADA (30%) + CAPTURA Y VALIDACION (15%) (RUBEL Y YOSIE)
+Se unen ambos bloques en una sola demo fluida para no repetir pantallas.
+
+PARTE A - RUBEL (2:49 - 4:34)
+EN PANTALLA: Consola con BUILD SUCCESS y puerto activo. Iniciar sesion con admin@rest.com / Clave123!. Navegar a /reservas/nueva y /espera.
 QUE DECIR:
-"Todos los formularios validan campos obligatorios y tipos de datos. La reserva valida fecha, hora, capacidad de la mesa y disponibilidad; si algo falla, muestra el mensaje en la misma pantalla sin perder la informacion capturada. El enlace de confirmacion usa un UUID unico, por lo que no se puede confirmar dos veces. Se registra bitacora de las acciones y los reportes se exportan a CSV compatible con Excel. Las contrasenas se manejan con el codificador de Spring Security."
+"La aplicacion compila y levanta sin errores con Maven sobre MySQL 8 en el puerto 3306. Corregimos los errores 500 de la fase anterior en las rutas /reservas/nueva y /espera, logrando respuestas HTTP 200 estables. Aqui vemos el flujo operativo completo: creacion de cliente, consulta de disponibilidad, registro de reserva, cambio de estado a llegada y la seccion de perfil con cambio de contrasena."
 
-
-6. SCRUM CON TRELLO (25%)
-QUE MOSTRAR: https://trello.com/b/5zewO8Y7/ads941-gestion-y-reservas-de-restaurante-fase-3, las 6 listas, las etiquetas, una tarjeta abierta con su checklist y el archivo burndown.png.
+PARTE B - YOSIE (4:34 - 6:23)
+EN PANTALLA: En el formulario de reserva, guardar con un campo vacio o un horario ya ocupado para mostrar la alerta sin borrar lo escrito. Luego completar la reserva, abrir confirmar.html con el token UUID, mostrar la bitacora y descargar el reporte CSV.
 QUE DECIR:
-"Planifique 20 historias de usuario con 102 puntos de historia, distribuidos en tres sprints de 34, 32 y 36 puntos. El tablero tiene seis listas que representan el flujo de trabajo. Cada tarjeta lleva el identificador US-XX, la historia completa, etiqueta de prioridad, etiqueta de sprint, responsable, fecha de vencimiento y checklist de criterios de aceptacion. Todas estan en Done porque el producto ya termino; las columnas intermedias muestran el flujo que se uso durante el desarrollo. La grafica de burndown baja de 102 a 0 puntos en 15 dias; hubo una desviacion inicial por la configuracion del entorno y la correccion de errores del Sprint 1, y desde el dia 8 el avance real estuvo por debajo de lo planificado."
-SI PREGUNTAN POR QUE NO HAY TARJETAS EN PROGRESO:
-"Porque el proyecto ya cerro. Al finalizar cada historia se movio a Done. La evidencia del proceso esta en las etiquetas de sprint, las fechas, los checklists y el burndown."
+"En cuanto a captura y validacion, el sistema verifica campos obligatorios, fechas, horas y aforo; si ocurre un error, alerta en la misma vista conservando los datos ingresados para mejorar la experiencia de usuario. Al confirmar, se genera un enlace con token UUID unico. Finalmente, toda accion queda auditada en la bitacora y puede exportarse directamente a formato CSV."
 
 
-CIERRE (30 SEGUNDOS)
-"En resumen: entregue una aplicacion terminada y sin errores, adaptada a celular, con arquitectura MVC y validaciones, publicada en GitHub y planificada en Trello con su burndown. Todo viene en un solo ZIP."
+6:23 - 8:22 | BLOQUE 5: SCRUM CON TRELLO - 25% (RUBEL)
+EN PANTALLA: Tablero de Trello con las 6 listas, las etiquetas de prioridad y sprint, una tarjeta en Done con su checklist y, al final, la imagen burndown.png.
+QUE DECIR:
+"Gestionamos el desarrollo bajo Scrum en Trello con 20 historias de usuario que suman 102 puntos distribuidos en 3 sprints de 34, 32 y 36 puntos. Cada tarjeta detalla prioridad, sprint, responsable, fecha y checklist de criterios de aceptacion. Todas las tarjetas se encuentran en Done porque el ciclo de desarrollo concluyo; la trazabilidad del flujo se evidencia en las columnas intermedias, etiquetas y en nuestro grafico Burndown, que desciende de 102 a 0 en 15 dias reflejando los ajustes iniciales del Sprint 1."
+
+
+8:22 - 8:30 | CIERRE FINAL (YOSIE)
+"Con esto entregamos un sistema completo, responsivo, validado y bajo arquitectura MVC, respaldado en GitHub y documentado con Scrum. Muchas gracias."
+
+
+TIPS PARA GRABAR SIN REPETIR TOMAS
+- Graben por bloques: graben cada bloque por separado en Clipchamp, OBS o Zoom y unanlos al final. Si alguien se traba en el Bloque 3, solo repiten ese minuto.
+- Pestanas en orden: de izquierda a derecha: 1. GitHub, 2. App Localhost, 3. Trello, 4. Imagen Burndown. El IDE queda abierto de fondo.
+- Zoom al 110% o 125%: suban un poco el zoom del navegador y del codigo en el IDE para que la docente lea sin esfuerzo.
 
 
 PREGUNTAS FRECUENTES
-- ¿Por que no se ve MySQL Workbench? "Se uso una instancia temporal de MySQL en el puerto 3307 por permisos del servicio local. La persistencia se demuestra con los datos cargados, los reportes y la exportacion CSV."
+- ¿Por que no se ve MySQL Workbench? "Se uso MySQL 8 en el puerto 3306. La persistencia se demuestra con los datos cargados, los reportes y la exportacion CSV."
 - ¿Por que hay varios commits en GitHub? "La carga web inicial creo el commit 9b9a6c4; despues se agregaron correcciones de codificacion UTF-8 y limpieza de duplicados. El historial local de seis commits se conserva y se puede sincronizar."
 - ¿Como se comprueba lo responsivo? "Con las capturas moviles de 390x844 y las media queries de style.css."
 - ¿Cuales son los usuarios de prueba? "admin@rest.com, recepcion@rest.com y mesero@rest.com, clave Clave123!"
