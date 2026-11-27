@@ -27,20 +27,20 @@ public class DataSeeder implements CommandLineRunner {
         if (j.queryForObject("SELECT COUNT(*) FROM rol", Integer.class) > 0) return;
         Random rnd = new Random(7);
         for (String r : List.of("Administrador", "Recepcionista", "Mesero")) j.update("INSERT INTO rol(nombre_rol) VALUES(?)", r);
-        for (String z : List.of("Terraza", "Interior", "Salón privado")) j.update("INSERT INTO zona(nombre_zona) VALUES(?)", z);
+        for (String z : List.of("Terraza", "Interior", "Sal\u00f3n privado")) j.update("INSERT INTO zona(nombre_zona) VALUES(?)", z);
         int[] caps = {2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 8, 8, 10, 12};
         for (int i = 0; i < caps.length; i++)
             j.update("INSERT INTO mesa(numero,capacidad,id_zona,estado) VALUES(?,?,?,?)", i + 1, caps[i], i < 5 ? 1 : i < 12 ? 2 : 3, i == 14 ? "Mantenimiento" : "Disponible");
         String hash = enc.encode("Clave123!");
-        String[][] us = {{"Ana", "Admin", "admin@rest.com", "1"}, {"Rosa", "Recepción", "recepcion@rest.com", "2"}, {"Mario", "Mesero", "mesero@rest.com", "3"}};
+        String[][] us = {{"Ana", "Admin", "admin@rest.com", "1"}, {"Rosa", "Recepci\u00f3n", "recepcion@rest.com", "2"}, {"Mario", "Mesero", "mesero@rest.com", "3"}};
         int idRecep = 0;
         for (int i = 0; i < us.length; i++) {
             int id = persona(us[i][0], us[i][1], "7000000" + i, us[i][2]);
             j.update("INSERT INTO usuario(id_persona,id_rol,clave_hash) VALUES(?,?,?)", id, Integer.parseInt(us[i][3]), hash);
             if (i == 1) idRecep = id;
         }
-        String[] nom = {"Carlos Méndez", "María López", "José Hernández", "Sofía Ramírez", "Luis Martínez", "Karla Flores", "Diego Castillo", "Paola Guzmán",
-                        "Jorge Alvarado", "Daniela Pérez", "Miguel Rivas", "Fernanda Cruz", "Andrés Molina", "Valeria Ortiz", "Ricardo Segura"};
+        String[] nom = {"Carlos M\u00e9ndez", "Mar\u00eda L\u00f3pez", "Jos\u00e9 Hern\u00e1ndez", "Sof\u00eda Ram\u00edrez", "Luis Mart\u00ednez", "Karla Flores", "Diego Castillo", "Paola Guzm\u00e1n",
+                        "Jorge Alvarado", "Daniela P\u00e9rez", "Miguel Rivas", "Fernanda Cruz", "Andr\u00e9s Molina", "Valeria Ortiz", "Ricardo Segura"};
         String[] rest = {null, null, "Alergia a mariscos", "Vegetariano", "Sin gluten"};
         List<Integer> clientes = new ArrayList<>();
         for (int i = 0; i < nom.length; i++) {
